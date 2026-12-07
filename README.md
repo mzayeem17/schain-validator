@@ -1,16 +1,38 @@
 # schain-validator
 
 [![CI](https://github.com/mzayeem17/schain-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/mzayeem17/schain-validator/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+![MCP server](https://img.shields.io/badge/MCP-server-teal.svg)
 
-**Validate a sellers.json file, and walk an OpenRTB supply chain (schain) node by node against sellers.json and ads.txt.**
-
-Paste a bid request, an ad tag URL with `schain=`, or the chain itself. `schain-validator` parses it, looks up every seller ID in that system's sellers.json, checks that the hops link up and that the publisher's ads.txt authorises the path, and draws the supply path. It also validates a whole sellers.json file against the IAB spec. Every result starts with a verdict, followed by the node-by-node evidence.
-
-You can use it as a CLI, as a Python library, or as an MCP server for Claude.
-
-Part of **OpenAds by Zayeem**, a set of open-source tools for AdOps, yield and ad troubleshooting.
+**Validate a sellers.json file, and walk an OpenRTB supply chain (schain) node by node against sellers.json and ads.txt. An open-source supply chain validator for the command line, Python and Claude (MCP).**
 
 ![Supply path for the "unauthorized" demo chain](docs/demo.svg)
+
+Part of **OpenAds by Zayeem**, open-source tools for ad ops, yield and ad troubleshooting: [OpenAds GAM](https://github.com/mzayeem17/openads-gam) · [OpenAds SpringServe](https://github.com/mzayeem17/openads-springserve) · [OpenAds Buy Side](https://github.com/mzayeem17/openads-buyside) · [vast-inspector](https://github.com/mzayeem17/vast-inspector) · [adstxt-manager](https://github.com/mzayeem17/adstxt-manager) · [schain-validator](https://github.com/mzayeem17/schain-validator) · [ad-debugger-extension](https://github.com/mzayeem17/ad-debugger-extension) · [inapp-ad-debugger](https://github.com/mzayeem17/inapp-ad-debugger) · [creative-safety-scanner](https://github.com/mzayeem17/creative-safety-scanner)
+
+> v0.1.2 · Demo mode needs no credentials and no network
+
+## Why this exists
+
+Buyers increasingly refuse to bid when they cannot verify who is selling. The supply chain object in a bid request is meant to prove it, but it is a string of domains and IDs that nobody can check by eye. A wrong seller ID, a hop that is missing, or a reseller the publisher never authorised lowers bids or blocks them, and the seller rarely finds out why.
+
+`schain-validator` checks the chain the way a buyer would. Paste a bid request, an ad tag URL with `schain=`, or the chain itself. It looks up every seller ID in that system's sellers.json, checks that the hops link up and that the publisher's ads.txt authorises the path, and draws the supply path. Every result starts with a verdict, followed by the node-by-node evidence.
+
+## What it answers
+
+- **"Is this supply chain valid?"** Every node checked for structure, for a matching sellers.json entry and for the right seller type.
+- **"Is this path authorised by the publisher?"** Each hop checked against ads.txt or app-ads.txt, with the exact line to add when one is missing.
+- **"Is our sellers.json correct?"** The whole file validated against the IAB spec, including how it is served.
+- **"Can I see the path?"** A diagram from publisher to buyer, as text, Mermaid or SVG.
+
+## Who it is for
+
+- **SSPs, exchanges and resellers** who publish a sellers.json and pass schain.
+- **Publisher ad ops** checking how their inventory is represented downstream.
+- **Buyers and supply path teams** verifying a path before they bid on it.
+
+It runs three ways: as a command-line tool, as a Python library, and as an MCP server so you can ask Claude.
 
 ## 60-second quick start (demo mode: no credentials, no network)
 
@@ -151,8 +173,6 @@ uv run pytest -m live         # opt-in: real fetches (SCHAIN_LIVE_DOMAIN=exchang
 uv run ruff check . && uv run ruff format --check . && uv run mypy src
 ```
 
-[research-notes.md](research-notes.md) lists the specs and versions this tool is built against, and the rules it derives from them.
-
 ## Limitations
 
 - sellers.json is fetched from `https://<asi>/sellers.json`, plus a few known exceptions (for example google.com). If a system hosts it somewhere else, pass `--sellers-url exchange.com=https://...`.
@@ -162,6 +182,10 @@ uv run ruff check . && uv run ruff format --check . && uv run mypy src
 - For apps, a bid request only has the bundle ID. Pass `--app` with the developer URL or `store:<listing URL>` so the tool can find app-ads.txt.
 - It checks the chain a request carries. It cannot prove the request really came through that path.
 - Some hosts block datacenter IPs or unknown user agents. If a fetch fails, check whether the file loads in a browser before you conclude it is missing.
+
+## Feedback
+
+If a chain is judged wrongly or a check you need is missing, please [open an issue](https://github.com/mzayeem17/schain-validator/issues). A star helps other ad ops teams find the project.
 
 ## License
 
