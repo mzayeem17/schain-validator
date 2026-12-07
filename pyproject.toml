@@ -1,6 +1,6 @@
 [project]
 name = "schain-validator"
-version = "0.1.1"
+version = "0.1.2"
 description = "sellers.json + SupplyChain (schain) validator: validates sellers.json against the IAB spec, parses an OpenRTB schain from a bid request or URL parameter, walks every node against sellers.json and ads.txt, and draws the supply path. CLI, Python API and MCP server."
 readme = "README.md"
 license = "MIT"
@@ -31,7 +31,7 @@ build-backend = "uv_build"
 module-name = "schain_validator"
 
 [tool.uv.sources]
-adstxt-manager = { git = "https://github.com/mzayeem17/adstxt-manager", tag = "v0.1.1" }
+adstxt-manager = { git = "https://github.com/mzayeem17/adstxt-manager", tag = "v0.1.2" }
 
 [tool.ruff]
 line-length = 120

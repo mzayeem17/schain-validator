@@ -11,8 +11,8 @@ resolution-markers = [
 
 [[package]]
 name = "adstxt-manager"
-version = "0.1.1"
-source = { git = "https://github.com/mzayeem17/adstxt-manager?tag=v0.1.1#55ab7856c2ae91c5448459974d31e07436afa448" }
+version = "0.1.2"
+source = { git = "https://github.com/mzayeem17/adstxt-manager?tag=v0.1.2#d2bfc8e08439ee38fbdb4b825669f4ff2b1c0fb2" }
 dependencies = [
     { name = "httpx" },
     { name = "mcp" },
@@ -1297,7 +1297,7 @@ wheels = [
 
 [[package]]
 name = "schain-validator"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "." }
 dependencies = [
     { name = "adstxt-manager" },
@@ -1317,7 +1317,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "adstxt-manager", git = "https://github.com/mzayeem17/adstxt-manager?tag=v0.1.1" },
+    { name = "adstxt-manager", git = "https://github.com/mzayeem17/adstxt-manager?tag=v0.1.2" },
     { name = "httpx", specifier = "==0.29.0" },
     { name = "mcp", specifier = "==2.3.0" },
     { name = "pydantic", specifier = "==2.14.4" },
