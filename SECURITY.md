@@ -13,3 +13,5 @@ Please do not open a public issue. Use GitHub's private vulnerability reporting 
 - sellers.json files are cached on disk (`SCHAIN_CACHE_DIR`, 7 days).
 
 The fetcher refuses `localhost` and literal private, loopback, link-local and reserved IPs (such as cloud metadata at 169.254.169.254) unless you pass `--allow-private`. It does not catch a public hostname that resolves to an internal address. Run it somewhere that cannot reach sensitive internal services, or only give it chains you trust.
+
+Over MCP the file path comes from a model, so `validate_sellers_json` reads a local file only if it is a `.json` file of sane size that is not hidden or inside a hidden folder. A node's `asi` is someone else's text: only a plain domain name is turned into a sellers.json URL. Fetches go through the ads.txt manager's network guard (public internet only, every redirect hop checked).
