@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
+from adstxt_manager.fetch import SELLERS_MAX
 from mcp.server.mcpserver import MCPServer
 from mcp_types import ToolAnnotations
 
 from schain_validator import __version__
 from schain_validator.demo import SAMPLES, SELLERS_TARGETS
+from schain_validator.localfiles import looks_like_path, refusal
 from schain_validator.schain import parse_schain, serialize
 from schain_validator.walk import Context, check_sellers_json, default_cache_dir, validate_chain
 
@@ -72,6 +75,9 @@ def validate_sellers_json(target: str, examples: int = 10) -> dict[str, Any]:
     target: a domain (exchange.com), a sellers.json URL, the JSON text itself, or demo:<domain>.
     examples: how many findings to return per kind (files can hold 100,000+ sellers); `counts` has totals.
     """
+    # The path, if it is one, comes from a model: only .json files are read (see localfiles).
+    if looks_like_path(target) and (why := refusal(Path(target), (".json",), max_bytes=SELLERS_MAX)):
+        return {"verdict": f"Not checked: {why}.", "ok": False}
     ctx = Context.create(demo=_is_demo(target), cache_dir=None)
     try:
         return check_sellers_json(target, ctx=ctx, examples=examples).model_dump(exclude_none=True)

@@ -1,6 +1,6 @@
 """Validate sellers.json files and OpenRTB SupplyChain (schain) objects, node by node."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from schain_validator.diagram import mermaid, svg, text_diagram
 from schain_validator.schain import parse_schain, parse_serialized, serialize
