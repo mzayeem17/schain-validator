@@ -36,13 +36,12 @@ It runs three ways: as a command-line tool, as a Python library, and as an MCP s
 
 ## 60-second quick start (demo mode: no credentials, no network)
 
+It is on [PyPI](https://pypi.org/project/schain-validator/), so there is nothing to clone. `uvx` comes with [uv](https://docs.astral.sh/uv/) and runs the tool in its own environment. If you prefer pip: `pip install schain-validator`, then run the same commands without `uvx`.
+
 ```bash
-git clone https://github.com/mzayeem17/schain-validator.git
-cd schain-validator
-uv sync
-uv run schain-validator chain demo:unauthorized
-uv run schain-validator sellers demo:sloppy-exchange.example
-uv run schain-validator demo                 # list every demo chain and file
+uvx schain-validator chain demo:unauthorized
+uvx schain-validator sellers demo:sloppy-exchange.example
+uvx schain-validator demo                 # list every demo chain and file
 ```
 
 Demo mode serves synthetic files from fictional `*.example` publishers and exchanges. The first command prints:
@@ -70,9 +69,9 @@ this request as unauthorised.
 To check real traffic:
 
 ```bash
-uv run schain-validator chain request.json                       # a bid request you captured
-uv run schain-validator chain 'https://…/vast?…&schain=1.0,1!ssp.com,1234,1' --site yoursite.com
-uv run schain-validator sellers yourexchange.com
+uvx schain-validator chain request.json                       # a bid request you captured
+uvx schain-validator chain 'https://…/vast?…&schain=1.0,1!ssp.com,1234,1' --site yoursite.com
+uvx schain-validator sellers yourexchange.com
 ```
 
 ## Features
@@ -143,7 +142,7 @@ The server has three read-only tools: `validate_schain`, `validate_sellers_json`
 Claude Code:
 
 ```bash
-claude mcp add schain-validator -- uv run --directory /path/to/schain-validator schain-validator serve
+claude mcp add schain-validator -- uvx schain-validator serve
 ```
 
 Claude Desktop (`claude_desktop_config.json`):
@@ -151,10 +150,7 @@ Claude Desktop (`claude_desktop_config.json`):
 ```json
 {
   "mcpServers": {
-    "schain-validator": {
-      "command": "uv",
-      "args": ["run", "--directory", "/path/to/schain-validator", "schain-validator", "serve"]
-    }
+    "schain-validator": { "command": "uvx", "args": ["schain-validator", "serve"] }
   }
 }
 ```
@@ -163,11 +159,14 @@ Then ask: *"Validate demo:spliced and show me the supply path"* or *"Is this sch
 
 ## Configuration
 
-No credentials are needed. One optional setting: copy `.env.example` to `.env` (git-ignored) and set `SCHAIN_CACHE_DIR`, the sellers.json cache folder. It defaults to `~/.cache/schain-validator`.
+No credentials are needed. One optional setting: create a `.env` file in the folder you run the command from (template: [`.env.example`](.env.example)) and set `SCHAIN_CACHE_DIR`, the sellers.json cache folder. It defaults to `~/.cache/schain-validator`.
 
 ## Development
 
 ```bash
+git clone https://github.com/mzayeem17/schain-validator.git
+cd schain-validator
+uv sync
 uv run pytest                 # unit tests, no network
 uv run pytest -m live         # opt-in: real fetches (SCHAIN_LIVE_DOMAIN=exchange.com to check a real file)
 uv run ruff check . && uv run ruff format --check . && uv run mypy src
