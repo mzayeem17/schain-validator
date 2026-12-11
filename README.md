@@ -188,4 +188,4 @@ If a chain is judged wrongly or a check you need is missing, please [open an iss
 
 ## License
 
-MIT © Mohttashim Zayeem Chekan. OpenAds by Zayeem.
+MIT. OpenAds by Zayeem.
